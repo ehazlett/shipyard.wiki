@@ -31,17 +31,18 @@ The default install of docker set it up as a daemon process. However for shipyar
 
 ## Run Shipyard
 
-Make a note of the ip address of the ubuntu host machine.
+Make a note of the ip address of the ubuntu host machine before proceeding.
 
-* Then start up shipyard
+* start shipyard
 `sudo docker -H=tcp://127.0.0.1:4243 run -p :8000 ehazlett/shipyard`
 
-Now you can open a browser and navigate to http://ubuntuhostmachine:8000/
+Now you can open a browser and navigate to http://ubuntuhostmachineip:8000/
 * login admin / shipyard
-* Click on Hosts and then Add
-* Hostname should be set to the ip address of the ubuntu host machine.
-* Port is 4243
+* First thing to do is to tell shipyard what docker hosts it can control
+    * Click on Hosts and then Add
+    * Hostname should be set to the ip address of the ubuntu host machine.
+    * Port is 4243 or whatever port you used in docker.conf
 
-Once the host is added you should then see a list of all of the images that are in the repository, until the host is added this list was blank. 
+Once the host is added your should see the available images and containers running on the host. You should even see the shipyard container (image ehazlett/shipyard). If you stop this container the web interface will be taken down.
 
-On the Containers page you should then see that image ehazlett/shipyard is running (i.e. the web interface).
+
