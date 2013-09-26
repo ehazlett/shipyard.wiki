@@ -29,8 +29,11 @@ So in order for shipyard to be able to control and talk to docker we need to tel
 
 * edit docker config
 `sudo nano /etc/init/docker.conf`
-* Change /usr/bin/docker -d line so that it listens to port 4243, use 127.0.0.1 to only listen to localhost or 0.0.0.0 to listen on all interfaces.
-`/usr/bin/docker -d -H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock`
+* Change the /usr/bin/docker -d line 
+    * we add -H flag so it listens to port 4243
+    * use 127.0.0.1 to only listen to localhost
+    * use 0.0.0.0 to listen on all interfaces.
+    * `/usr/bin/docker -d -H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock`
 
 ## Run Shipyard
 
@@ -45,4 +48,6 @@ Now you can open a browser and navigate to http://ubuntuhostmachine:8000/
 * Hostname should be set to the ip address of the ubuntu host machine.
 * Port is 4243
 
-Once the host is added you should then see a list of all of the images that are in the repository.
+Once the host is added you should then see a list of all of the images that are in the repository, until the host is added this list was blank. 
+
+On the Containers page you should then see that image ehazlett/shipyard is running (i.e. the web interface).
