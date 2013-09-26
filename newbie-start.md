@@ -1,8 +1,10 @@
 This page documents my attempt to get shipyard running on a totally new ubuntu 12.04 installation.
 
 ## docker install
-The installation instructions for docker were followed exactly. Those instructions are here: http://docs.docker.io/en/latest/installation/ubuntulinux/
+The installation instructions for docker were followed exactly: 
+http://docs.docker.io/en/latest/installation/ubuntulinux/
 
+These steps are just copied from there, you can skip to next heading if you already have installed docker
 * First I installed ubuntu 12.04
 * Then I installed the backported kernel
 
@@ -16,7 +18,7 @@ The installation instructions for docker were followed exactly. Those instructio
 `sudo sh -c "curl https://get.docker.io/gpg | apt-key add -"`
 * add repo
 `sudo sh -c "echo deb http://get.docker.io/ubuntu docker main > /etc/apt/sources.list.d/docker.list"`
-*update sources
+* update sources
 `sudo apt-get update`
-*Install docker 
+* Install docker 
 `sudo apt-get install lxc-docker`
