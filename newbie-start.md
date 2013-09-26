@@ -22,3 +22,12 @@ These steps are just copied from there, you can skip to next heading if you alre
 `sudo apt-get update`
 * Install docker 
 `sudo apt-get install lxc-docker`
+
+## Docker config
+
+So in order for shipyard to be able to control and talk to docker we need to tell docker to listen to a port. This is a security risk since then anyone connecting to that port will have access to all of your machines. Docker is being developed very rapidly so this is an issue that will be addressed in the future. For now don't do this on an internet server. Here I just write a list of what I needed to do to get everything working for me.
+
+* edit docker config
+`sudo nano /etc/init/docker.conf`
+* Change /usr/bin/docker -d line so that it listens to port 4243, use 127.0.0.1 to only listen to localhost or 0.0.0.0 to listen on all interfaces.
+`/usr/bin/docker -d -H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock`
