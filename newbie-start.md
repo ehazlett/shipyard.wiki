@@ -1,18 +1,13 @@
-This page documents my attempt to get shipyard running on a totally new ubuntu 12.04 installation.
+This page documents all of the steps to get a totally fresh ubuntu 12.04 machine to run shipyard.
 
 ## docker install
-The installation instructions for docker were followed exactly: 
-http://docs.docker.io/en/latest/installation/ubuntulinux/
+Instructions taken from http://docs.docker.io/en/latest/installation/ubuntulinux/ (check for updates in those instructions)
 
-These steps are just copied from there, you can skip to next heading if you already have installed docker
-* First I installed ubuntu 12.04
-* Then I installed the backported kernel
-
+* Update apt
 `sudo apt-get update`
-
+* Install backported kernel
 `sudo apt-get install linux-image-generic-lts-raring linux-headers-generic-lts-raring`
-
-* Then I needed to reboot  
+* Reboot 
      `sudo reboot`
 * Add docker key
 `sudo sh -c "curl https://get.docker.io/gpg | apt-key add -"`
@@ -24,8 +19,7 @@ These steps are just copied from there, you can skip to next heading if you alre
 `sudo apt-get install lxc-docker`
 
 ## Docker config
-
-So in order for shipyard to be able to control and talk to docker we need to tell docker to listen to a port. This is a security risk since then anyone connecting to that port will have access to all of your machines. Docker is being developed very rapidly so this is an issue that will be addressed in the future. For now don't do this on an internet server. Here I just write a list of what I needed to do to get everything working for me.
+The default install of docker set it up as a daemon process. However for shipyard to be able to control docker we need to get it to listen for commands on a port. This is a security risk since anyone connecting to that port will have access to all of your containers. This page just details how to get something up and running, once you have that you will need to investigate the security implications and ensure that you lock down the servers.
 
 * edit docker config
 `sudo nano /etc/init/docker.conf`
