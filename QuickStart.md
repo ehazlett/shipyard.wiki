@@ -10,11 +10,6 @@ Before we can use Shipyard you must configure the Docker host(s).  Since Shipyar
 is meant for multi-host management, we need to make sure that Docker is setup
 to listen on TCP so Shipyard can management them remotely.
 
-## Security Note
-Currently there is no authentication in Docker itself.  Since Shipyard needs
-to remotely manage the hosts, you must make sure to keep them on a private network
-otherwise any host will be able to connect to them.
-
 To setup the Docker host for remote management, start Docker with the following
 options:
 
@@ -24,6 +19,11 @@ This will enable both the socket support and TCP.
 
 If you are installing on Ubuntu you can edit `/etc/init/docker.conf` and change
 how it starts to above.
+
+### Security Note
+Currently there is no authentication in Docker itself.  Since Shipyard needs
+to remotely manage the hosts, you must make sure to keep them on a private network
+otherwise any host will be able to connect to them.
 
 # Shipyard
 Once you have Docker installed and running, pull in the latest Shipyard image:
