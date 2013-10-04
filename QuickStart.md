@@ -58,4 +58,5 @@ Once the import is complete, click the "Containers" link.  On the right click
 bottom and in the "Hosts" section, select your docker host and click "Create".
 After launch you will see the new container in the "Containers" section.  Click
 on the ID to see details.  In the bottom left the port mappings are listed.
-Click on the "Mapping" link.  This should open a new tab to the application.
+Click on the "Mapping" link.  This should open a new tab to the application.  You
+should see something like "Hello world from Flask".
