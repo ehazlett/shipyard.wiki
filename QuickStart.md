@@ -54,7 +54,7 @@ download is about 300MB if you do not have any of the base images).
 You can refresh the page to check the import.
 
 Once the import is complete, click the "Containers" link.  On the right click
-"Create".  In the first dropdown, selec the `py-helloworld` image.  Scroll to the
+"Create".  In the first dropdown, selec the `ehazlett/py-helloworld` image.  Scroll to the
 bottom and in the "Hosts" section, select your docker host and click "Create".
 After launch you will see the new container in the "Containers" section.  Click
 on the ID to see details.  In the bottom left the port mappings are listed.
