@@ -40,7 +40,7 @@ Once you have Shipyard running, login using the default credentials:
 * Username: `admin`
 * Password: `shipyard`
 
-### It is recommended to change the admin password after logging in.
+!! It is recommended to change the admin password after logging in.
 
 
 ## Images
