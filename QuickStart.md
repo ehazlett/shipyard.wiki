@@ -42,6 +42,11 @@ Once you have Shipyard running, login using the default credentials:
 
 !! It is recommended to change the admin password after logging in.
 
+## Hosts
+Shipyard is intended to manage remote hosts.  To add one, click "Hosts" on the left.
+Enter a name, hostname/ip (use the public or an internal accessible address or name, *not*
+127.0.0.1) and the port and click "Add".  You can now manage that host with
+Shipyard.
 
 ## Images
 Shipyard can manage docker images.  You can either import from the Docker registry
