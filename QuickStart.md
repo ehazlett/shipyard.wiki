@@ -32,4 +32,30 @@ Once you have Docker installed and running, pull in the latest Shipyard image:
 
 `docker run -i -t -d -p 80:80 ehazlett/shipyard`
 
+This will launch the Shipyard application and enable the docker host to foward
+port `80` to the container port `80`.  This is for `hipache`.
 
+Once you have Shipyard running, login using the default credentials:
+
+* Username: `admin`
+* Password: `shipyard`
+
+### It is recommended to change the admin password after logging in.
+
+
+## Images
+Shipyard can manage docker images.  You can either import from the Docker registry
+or build from a repo url (uploading a `Dockerfile` will be supported in the future).
+
+Pull a sample image by logging into Shipyard and navigating to the "Images" link
+on the left.  On the right, click the "Import" button.  Enter `ehazlett/py-helloworld`
+and click "Import".  It will take a few min depending on your network speed (total
+download is about 300MB if you do not have any of the base images).
+You can refresh the page to check the import.
+
+Once the import is complete, click the "Containers" link.  On the right click
+"Create".  In the first dropdown, selec the `py-helloworld` image.  Scroll to the
+bottom and in the "Hosts" section, select your docker host and click "Create".
+After launch you will see the new container in the "Containers" section.  Click
+on the ID to see details.  In the bottom left the port mappings are listed.
+Click on the "Mapping" link.  This should open a new tab to the application.
