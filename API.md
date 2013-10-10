@@ -109,3 +109,21 @@ Response:
 ```
 
 
+Request:
+
+```
+POST /containers/ HTTP/1.1
+Content-Type: application/json
+
+{
+        "image": "base",
+        "command": "/bin/bash",
+        "hosts": ["/api/v1/hosts/1/"]
+}
+```
+
+Response:
+
+```
+HTTP/1.1 201 CREATED
+```
