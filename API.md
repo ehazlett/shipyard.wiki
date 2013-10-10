@@ -1,4 +1,4 @@
-This document describes the Shipyard RESTful JSON based API.
+This document describes the Shipyard RESTful based API.
 
 # Versions
 The API is versioned.  The current version is `v1`
