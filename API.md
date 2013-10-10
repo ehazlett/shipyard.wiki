@@ -286,7 +286,7 @@ Update an application
 Request
 
 ```
-PUT /applications/ HTTP/1.1
+PUT /applications/1/ HTTP/1.1
 Content-Type: application/json
 
 {
@@ -308,6 +308,94 @@ Delete a application
 Request
 
 `DELETE /applications/1/ HTTP/1.1`
+
+Response
+
+`HTTP/1.1 204 OK`
+
+## Hosts
+
+### GET /hosts/
+Get a list of hosts
+
+Request
+
+`GET /hosts/ HTTP/1.1`
+
+Response
+
+```
+{
+    "meta": {
+        "limit": 20,
+        "next": null,
+        "offset": 0,
+        "previous": null,
+        "total_count": 1
+    },
+    "objects": [
+        {
+            "enabled": true,
+            "hostname": "127.0.0.1",
+            "id": 1,
+            "name": "docker-00",
+            "port": 4243,
+            "resource_uri": "/api/v1/hosts/1/"
+        }
+    ]
+}
+```
+
+### POST /hosts/
+Create an host
+
+Request
+
+```
+POST /hosts/ HTTP/1.1
+Content-Type: application/json
+
+{
+        "name": "docker-01",
+        "hostname": "docker-01.example.com",
+        "port": 4243,
+        "enabled": true
+}
+```
+
+Response
+
+```
+HTTP/1.1 201 OK
+```
+
+### PUT /hosts/\<id\>/
+Update an host
+
+Request
+
+```
+PUT /hosts/1/ HTTP/1.1
+Content-Type: application/json
+
+{
+        "name": "docker-02",
+        "hostname": docker-02.example.com"
+}
+```
+
+Response
+
+```
+HTTP/1.1 204 OK
+```
+
+### DELETE /hosts/\<id\>/
+Delete a host
+
+Request
+
+`DELETE /hosts/1/ HTTP/1.1`
 
 Response
 
