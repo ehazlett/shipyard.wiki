@@ -1,0 +1,111 @@
+# API
+This document describes the Shipyard RESTful JSON based API.
+
+# Versions
+The API is versioned.  The current version is `v1`
+
+The url scheme for the API root is `/api/<version>/` i.e. `/api/v1/`
+
+# Endpoints
+
+## Containers
+
+### GET /containers/
+
+Request:
+
+`GET /containers/ HTTP/1.1`
+
+Response:
+
+```
+{
+    "meta": {
+        "limit": 20,
+        "next": null,
+        "offset": 0,
+        "previous": null,
+        "total_count": 1
+    },
+    "objects": [
+        {
+            "container_id": "931e2bf72564",
+            "description": "redis-dev",
+            "host": "/api/v1/hosts/1/",
+            "is_running": true,
+            "meta": {
+                "Args": [
+                    "/etc/redis.conf"
+                ],
+                "Config": {
+                    "AttachStderr": true,
+                    "AttachStdin": true,
+                    "AttachStdout": true,
+                    "Cmd": [
+                        "/etc/redis.conf"
+                    ],
+                    "CpuShares": 0,
+                    "Dns": null,
+                    "Domainname": "",
+                    "Entrypoint": [
+                        "/usr/local/bin/redis-server"
+                    ],
+                    "Env": [
+                        "HOME=/",
+                        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+                    ],
+                    "Hostname": "931e2bf72564",
+                    "Image": "arcus/redis",
+                    "Memory": 0,
+                    "MemorySwap": 0,
+                    "NetworkDisabled": false,
+                    "OpenStdin": true,
+                    "PortSpecs": [
+                        "6379:6379"
+                    ],
+                    "Privileged": false,
+                    "StdinOnce": true,
+                    "Tty": true,
+                    "User": "",
+                    "Volumes": null,
+                    "VolumesFrom": "",
+                    "WorkingDir": ""
+                },
+                "Created": "2013-10-02T16:37:55.383153455Z",
+                "HostnamePath": "/var/lib/docker/containers/931e2bf72564f5e34deea1d4106f4e2db40af7eb65bba8f2720b2ffa8138d82e/hostname",
+                "HostsPath": "/var/lib/docker/containers/931e2bf72564f5e34deea1d4106f4e2db40af7eb65bba8f2720b2ffa8138d82e/hosts",
+                "ID": "931e2bf72564f5e34deea1d4106f4e2db40af7eb65bba8f2720b2ffa8138d82e",
+                "Image": "3fab771136a48b93feaeb56049b7f8e1ed94fcbfb1fe85f19256bb6d989177be",
+                "NetworkSettings": {
+                    "Bridge": "docker0",
+                    "Gateway": "172.17.42.1",
+                    "IPAddress": "172.17.0.3",
+                    "IPPrefixLen": 16,
+                    "PortMapping": {
+                        "Tcp": {
+                            "6379": "6379"
+                        },
+                        "Udp": {}
+                    }
+                },
+                "Path": "/usr/local/bin/redis-server",
+                "ResolvConfPath": "/etc/resolv.conf",
+                "State": {
+                    "ExitCode": 0,
+                    "Ghost": false,
+                    "Pid": 1418,
+                    "Running": true,
+                    "StartedAt": "2013-10-04T23:18:25.756135027Z"
+                },
+                "SysInitPath": "/usr/bin/docker",
+                "Volumes": {},
+                "VolumesRW": {}
+            },
+            "protected": false,
+            "resource_uri": "/api/v1/containers/1/"
+        }
+    ]
+}
+```
+
+
