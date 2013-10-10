@@ -1,1 +1,2 @@
-Welcome to the shipyard wiki!
+* [QuickStart](https://github.com/ehazlett/shipyard/wiki/QuickStart)
+* [API Documentation](https://github.com/ehazlett/shipyard/wiki/API)
