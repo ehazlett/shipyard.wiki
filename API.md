@@ -132,7 +132,7 @@ HTTP/1.1 201 OK
 
 Request
 
-`GET /containers/1/ HTTP/1.1
+`GET /containers/1/ HTTP/1.1`
 
 Response
 
