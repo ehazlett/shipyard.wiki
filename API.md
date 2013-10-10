@@ -280,3 +280,36 @@ Response
 HTTP/1.1 201 OK
 ```
 
+### PUT /applications/\<id\>/
+Update an application
+
+Request
+
+```
+PUT /applications/ HTTP/1.1
+Content-Type: application/json
+
+{
+        "name": "api-test",
+        "description": "This is a test application",
+        "domain_name": "api-test.example.com"
+}
+```
+
+Response
+
+```
+HTTP/1.1 204 OK
+```
+
+### DELETE /applications/\<id\>/
+Delete a application
+
+Request
+
+`DELETE /applications/1/ HTTP/1.1`
+
+Response
+
+`HTTP/1.1 204 OK`
+
