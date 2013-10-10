@@ -204,7 +204,7 @@ Response
 }
 ```
 
-### DELETE /containers/<id>/
+### DELETE /containers/\<id\>/
 
 Request
 
