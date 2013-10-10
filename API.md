@@ -128,7 +128,7 @@ Response
 HTTP/1.1 201 OK
 ```
 
-### GET /containers/<id>/
+### GET /containers/\<id\>/
 
 Request
 
