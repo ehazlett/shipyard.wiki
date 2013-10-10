@@ -11,11 +11,11 @@ The url scheme for the API root is `/api/<version>/` i.e. `/api/v1/`
 
 ### GET /containers/
 
-Request:
+Request
 
 `GET /containers/ HTTP/1.1`
 
-Response:
+Response
 
 ```
 {
@@ -109,7 +109,7 @@ Response:
 
 ### POST /containers/
 
-Request:
+Request
 
 ```
 POST /containers/ HTTP/1.1
@@ -122,8 +122,96 @@ Content-Type: application/json
 }
 ```
 
-Response:
+Response
 
 ```
-HTTP/1.1 201 CREATED
+HTTP/1.1 201 OK
 ```
+
+### GET /containers/<id>/
+
+Request
+
+`GET /containers/1/ HTTP/1.1
+
+Response
+
+```
+{
+    "container_id": "a30aa78c8e34",
+    "description": "",
+    "host": "/api/v1/hosts/1/",
+    "is_running": true,
+    "meta": {
+        "Args": [],
+        "Config": {
+            "AttachStderr": false,
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "Cmd": [
+                "/bin/bash"
+            ],
+            "CpuShares": 0,
+            "Dns": null,
+            "Domainname": "",
+            "Entrypoint": null,
+            "Env": [],
+            "Hostname": "a30aa78c8e34",
+            "Image": "base",
+            "Memory": 0,
+            "MemorySwap": 0,
+            "NetworkDisabled": false,
+            "OpenStdin": true,
+            "PortSpecs": [],
+            "Privileged": false,
+            "StdinOnce": false,
+            "Tty": true,
+            "User": "",
+            "Volumes": null,
+            "VolumesFrom": "",
+            "WorkingDir": ""
+        },
+        "Created": "2013-10-10T04:49:46.34718954Z",
+        "HostnamePath": "/var/lib/docker/containers/a30aa78c8e349f2d269febcab4ee621231c4b0bbdaf1bfc659565d35a7f45e25/hostname",
+        "HostsPath": "/var/lib/docker/containers/a30aa78c8e349f2d269febcab4ee621231c4b0bbdaf1bfc659565d35a7f45e25/hosts",
+        "ID": "a30aa78c8e349f2d269febcab4ee621231c4b0bbdaf1bfc659565d35a7f45e25",
+        "Image": "b750fe79269d2ec9a3c593ef05b4332b1d1a02a62b4accb2c21d589ff2f5f2dc",
+        "NetworkSettings": {
+            "Bridge": "docker0",
+            "Gateway": "172.17.42.1",
+            "IPAddress": "172.17.0.202",
+            "IPPrefixLen": 16,
+            "PortMapping": {
+                "Tcp": {},
+                "Udp": {}
+            }
+        },
+        "Path": "/bin/bash",
+        "ResolvConfPath": "/etc/resolv.conf",
+        "State": {
+            "ExitCode": 0,
+            "Ghost": false,
+            "Pid": 12908,
+            "Running": true,
+            "StartedAt": "2013-10-10T04:49:46.384891487Z"
+        },
+        "SysInitPath": "/usr/bin/docker",
+        "Volumes": {},
+        "VolumesRW": {}
+    },
+    "protected": false,
+    "resource_uri": "/api/v1/containers/1/"
+}
+```
+
+### DELETE /containers/<id>/
+
+Request
+
+`DELETE /containers/1/ HTTP/1.1`
+
+Response
+
+`HTTP/1.1 204 OK`
+
+
