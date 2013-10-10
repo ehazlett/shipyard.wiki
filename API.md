@@ -10,6 +10,7 @@ The url scheme for the API root is `/api/<version>/` i.e. `/api/v1/`
 ## Containers
 
 ### GET /containers/
+Get list of containers
 
 Request
 
@@ -108,6 +109,7 @@ Response
 ```
 
 ### POST /containers/
+Create a container
 
 Request
 
@@ -129,6 +131,7 @@ HTTP/1.1 201 OK
 ```
 
 ### GET /containers/\<id\>/
+Get container details
 
 Request
 
@@ -205,6 +208,7 @@ Response
 ```
 
 ### DELETE /containers/\<id\>/
+Delete a container
 
 Request
 
@@ -214,4 +218,65 @@ Response
 
 `HTTP/1.1 204 OK`
 
+## Applications
+
+### GET /applications/
+Get a list of applications
+
+Request
+
+`GET /applications/ HTTP/1.1`
+
+Response
+
+```
+{
+    "meta": {
+        "limit": 20,
+        "next": null,
+        "offset": 0,
+        "previous": null,
+        "total_count": 1
+    },
+    "objects": [
+        {
+            "backend_port": "80",
+            "containers": [
+                "/api/v1/containers/1/"
+            ],
+            "description": "This is a test application",
+            "domain_name": "api-test.example.com",
+            "id": 1,
+            "name": "api-test",
+            "protocol": "http",
+            "resource_uri": "/api/v1/applications/1/",
+            "uuid": "9c1aa51e6ede40218ae42b30c7ce41ae"
+        }
+    ]
+}
+```
+
+### POST /applications/
+Create an application
+
+Request
+
+```
+POST /applications/ HTTP/1.1
+Content-Type: application/json
+
+{
+        "name": "api-test",
+        "description": "This is a test application",
+        "domain_name": "api-test.example.com",
+        "backend_port": 80,
+        "protocol": "http",
+}
+```
+
+Response
+
+```
+HTTP/1.1 201 OK
+```
 
