@@ -1,1 +1,1 @@
-Welcome to the shipyard wiki!
+[API Documentation](https://github.com/ehazlett/shipyard/wiki/API)
