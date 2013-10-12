@@ -1,2 +1,10 @@
-* [QuickStart](https://github.com/ehazlett/shipyard/wiki/QuickStart)
-* [API Documentation](https://github.com/ehazlett/shipyard/wiki/API)
+* [QuickStart](QuickStart)
+* [API Documentation](API)
+* [Shipyard Roadmap](Roadmap)
+
+## Functionality Details
+
+* Containers
+* Images
+* [Applications](Applications)
+* Hosts
