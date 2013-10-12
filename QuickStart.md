@@ -30,10 +30,11 @@ Once you have Docker installed and running, pull in the latest Shipyard image:
 
 `docker pull ehazlett/shipyard`
 
-`docker run -i -t -d -p 80:80 ehazlett/shipyard`
+`docker run -i -t -d -p 80:80 -p 8000:8000 ehazlett/shipyard`
 
-This will launch the Shipyard application and enable the docker host to foward
-port `80` to the container port `80`.  This is for `hipache`.
+Shipyard will be accessable via port `8000`, and port `80` will be redirected to the `hipache` instance allowing you to use the [Applications][Applications] feature within Shipyard.
+
+If you wish to run without the Applications functionality, then remove `-p 80:80` from your run command.
 
 Once you have Shipyard running, login using the default credentials:
 
