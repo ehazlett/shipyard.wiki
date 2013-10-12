@@ -32,7 +32,7 @@ Once you have Docker installed and running, pull in the latest Shipyard image:
 
 `docker run -i -t -d -p 80:80 -p 8000:8000 ehazlett/shipyard`
 
-Shipyard will be accessable via port `8000`, and port `80` will be redirected to the `hipache` instance allowing you to use the [Applications][Applications] feature within Shipyard.
+Shipyard will be accessable via port `8000`, and port `80` will be redirected to the `hipache` instance allowing you to use the [Applications](Applications) feature within Shipyard.
 
 If you wish to run without the Applications functionality, then remove `-p 80:80` from your run command.
 
