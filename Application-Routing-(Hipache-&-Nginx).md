@@ -6,14 +6,4 @@ For attaching to the containers via the web terminal Nginx is configured to acce
 By default everything is setup for the above scenario.  However, Shipyard also supports SSL to the backends via Hipache as well.  This is recommended for production environments.
 
 # SSL
-To enable SSL pass the `HIPACHE_SSL_CERT` and `HIPACHE_SSL_KEY` environment variables to the Shipyard container.  For maximum security we don't allow these to be downloaded.  For example, `docker run -e HIPACHE_SSL_CERT=/etc/ssl/mycert.crt -e HIPACHE_SSL_KEY=/etc/ssl/mycert.key shipyard`.  The `/etc/ssl` directory is marked as a Docker VOLUME in the Shipyard container.  Start another container using the volumes from the Shipyard container (`docker run -v /path/to/certs:/mnt -volumes-from <CONTAINER_ID> base /bin/bash`).  From there you can copy your certificate and key from `/mnt` on the temporary container to the `/etc/ssl` directory and it will be available to Shipyard.  Here is an example:
-
-This assumes `mycert.crt` and `mycert.key` are in a local directory called `/tmp/certs`.
-
-* `SHIPYARD_ID=$(docker run -i -t -d -e HIPACHE_SSL_CERT=/etc/ssl/mycert.crt -e HIPACHE_SSL_KEY=/etc/ssl/mycert.key ehazlett/shipyard)`
-* `docker run -i -t -v /tmp/certs:/mnt -volumes-from=$SHIPYARD_ID base /bin/bash`
-* (in container) `cp -r /mnt/mycert.* /etc/ssl/`
-* (in container) `exit` (this will stop the temporary container)
-* `docker restart $SHIPYARD_ID`
-
-This will create the Shipyard container, create a temporary container to copy the certs, and finally restart the Shipyard container to take effect.
+To enable SSL pass the `HIPACHE_SSL_CERT` and `HIPACHE_SSL_KEY` environment variables to the Shipyard container.  Place your certs in a directory called `/opt/ssl` on the Docker host and start Shipyard with a new volume to `/opt/ssl`.  For example, `docker run -v /opt/ssl:/opt/ssl -e HIPACHE_SSL_CERT=/opt/ssl/mycert.crt -e HIPACHE_SSL_KEY=/opt/ssl/mycert.key shipyard`. This will create a Shipyard container with a host mapped volume to your certs.
