@@ -7,4 +7,5 @@
 * Containers
 * Images
 * [Applications](https://github.com/ehazlett/shipyard/wiki/Applications)
+* [Application Routing](https://github.com/ehazlett/shipyard/wiki/Application-Routing)
 * Hosts
