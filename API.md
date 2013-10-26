@@ -13,7 +13,7 @@ The API key can be found on the admin page under `Tastypie->Api keys`
 
 Example
 
- `curl http://127.0.0.1:8000/api/v1/containers/\?username\=admin\&api_key\=XXXXXXX`
+ `curl "http://127.0.0.1:8000/api/v1/containers/?username=admin&api_key=XXXXXXX"`
 
 
 # Endpoints
