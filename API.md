@@ -7,7 +7,7 @@ The url scheme for the API root is `/api/<version>/` i.e. `/api/v1/`
 
 # Authentication
 
-In order to authenticate you need to pass the `username` and the `api_key`
+In order to authenticate you need to pass the `username` and the `api_key` as either URL params or headers.
 
 The API key can be found on the admin page under `Tastypie->Api keys`
 
@@ -15,6 +15,11 @@ Example
 
  `curl "http://127.0.0.1:8000/api/v1/containers/?username=admin&api_key=XXXXXXX"`
 
+or with an `Authorization` header:
+
+```
+Authorization: ApiKey <username>:<key>
+```
 
 # Endpoints
 
