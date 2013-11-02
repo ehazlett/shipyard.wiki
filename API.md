@@ -15,11 +15,10 @@ Example
 
  `curl "http://127.0.0.1:8000/api/v1/containers/?username=admin&api_key=XXXXXXX"`
 
-or with an `Authorization` header:
+or with an `Authorization` header in the format `Authorization: ApiKey <username>:<key>`
 
-```
-Authorization: ApiKey <username>:<key>
-```
+Example
+`curl -H 'Authorization: ApiKey admin:12345' http://127.0.0.1:8000/api/v1/containers`
 
 # Endpoints
 
