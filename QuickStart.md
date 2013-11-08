@@ -34,9 +34,6 @@ Once you have Docker installed and running, pull in the latest Shipyard image:
 
 Shipyard will be accessable via port `8000`, and port `80` will be redirected to the `hipache` instance allowing you to use the [Applications](Applications) feature within Shipyard.
 
-### Note
-If you have trouble connecting to the Shipyard container make sure you have update UFW (http://docs.docker.io/en/latest/installation/ubuntulinux/#docker-and-ufw).
-
 If you wish to run without the Applications functionality, then remove `-p 80:80` from your run command.
 
 Once you have Shipyard running, login using the default credentials:
@@ -45,6 +42,9 @@ Once you have Shipyard running, login using the default credentials:
 * Password: `shipyard`
 
 !! It is recommended to change the admin password after logging in.
+
+### Note
+If you have trouble connecting to the Shipyard container make sure you have update UFW (http://docs.docker.io/en/latest/installation/ubuntulinux/#docker-and-ufw).
 
 ## Hosts
 Shipyard is intended to manage remote hosts.  To add one, click "Hosts" on the left.
