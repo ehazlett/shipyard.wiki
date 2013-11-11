@@ -28,7 +28,7 @@ otherwise any host will be able to connect to them.
 # Shipyard
 Once you have Docker installed and running, pull in the latest Shipyard image:
 
-`docker pull ehazlett/shipyard`
+`docker pull shipyard/shipyard`
 
 `docker run -i -t -d -p 80:80 -p 8000:8000 ehazlett/shipyard`
 
