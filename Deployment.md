@@ -214,6 +214,7 @@ docker run -i -t -d -p 5000:5000 \
     -e REDIS_HOST=10.0.0.5 \
     -e REDIS_PORT=6379 \
     -e DB_TYPE=postgresql_psycopg2 \
+    -e DB_HOST=10.0.0.10 \
     -e DB_NAME=<DB_NAME_FROM_DB_SETUP_ABOVE> \
     -e DB_USER=<DB_USER_FROM_DB_SETUP_ABOVE> \
     -e DB_PORT=<DB_PORT_FROM_DB_SETUP_ABOVE> \
