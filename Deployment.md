@@ -52,7 +52,9 @@ caching and queueing.
 
 Host: `10.0.0.5`
 
-* `docker run -i -t -d -name shipyard_redis -p 6379:6379 shipyard/redis`
+```
+docker run -i -t -d -name shipyard_redis -p 6379:6379 shipyard/redis
+```
 
 This will create a new `shipyard/redis` container and map the host port `6379`
 to the container port `6379`.  You now have a Redis container ready.
@@ -68,7 +70,9 @@ layer.
 
 Host: `10.0.0.10`
 
-* `docker run -i -t -p 80 -d -e REDIS_HOST=10.0.0.5 -e REDIS_PORT=6379 -name shipyard_router shipyard/router`
+```
+docker run -i -t -p 80 -d -e REDIS_HOST=10.0.0.5 -e REDIS_PORT=6379 -name shipyard_router shipyard/router
+```
 
 This will create a new `shipyard/router` container with the environment
 variables needed to connect to the `shipyard/redis` container and expose the
@@ -79,7 +83,9 @@ Balancer.
 
 Host: `10.0.0.10`
 
-* `docker port shipyard_router 80`
+```
+docker port shipyard_router 80
+```
 
 This will output somethink similar to `0.0.0.0:<PORT>`.  Make note of the
 `<PORT>` number (i.e. 49153) for later.
@@ -95,7 +101,9 @@ Host: `10.0.0.5`
 You have two options.  If you are just testing or running internally, you
 can omit the SSL options and run with HTTP only:
 
-* `docker run -i -t -d -p 80:80 -e REDIS_HOST=10.0.0.5 -e REDIS_PORT=6379 -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_ABOVE> -name shipyard_lb shipyard/lb`
+```
+docker run -i -t -d -p 80:80 -e REDIS_HOST=10.0.0.5 -e REDIS_PORT=6379 -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_ABOVE> -name shipyard_lb shipyard/lb
+```
 
 However, for public production installations it is strongly recommended to
 enable SSL support.  To do this, upload your SSL certificate and SSL key
@@ -104,7 +112,9 @@ the certificate is named `mycert.crt` and the private key is `mycert.key`).
 When launched, this will create a host volume mapping to `/opt/ssl` in the
 container and thus making it available to Nginx.
 
-* `docker run -i -t -d -p 80:80 -p 443:443 -e REDIS_HOST=10.0.0.5 -e REDIS_PORT=6379 -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_ABOVE> -name shipyard_lb -v /opt/ssl:/opt/ssl -e SSL_CERT_PATH=/opt/ssl/mycert.crt -e SSL_KEY_PATH=/opt/ssl/mycert.key shipyard/lb`
+```
+docker run -i -t -d -p 80:80 -p 443:443 -e REDIS_HOST=10.0.0.5 -e REDIS_PORT=6379 -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_ABOVE> -name shipyard_lb -v /opt/ssl:/opt/ssl -e SSL_CERT_PATH=/opt/ssl/mycert.crt -e SSL_KEY_PATH=/opt/ssl/mycert.key shipyard/lb
+```
 
 This will create a new `shipyard/lb` container with the environment variables
 needed to connect to the `shipyard/redis` container and expose the host
