@@ -102,7 +102,7 @@ You have two options.  If you are just testing or running internally, you
 can omit the SSL options and run with HTTP only:
 
 ```
-docker run -i -t -d -p 80:80 -e REDIS_HOST=10.0.0.5 -e REDIS_PORT=6379 -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_ABOVE> -name shipyard_lb shipyard/lb
+docker run -i -t -d -p 80:80 -e REDIS_HOST=10.0.0.5 -e REDIS_PORT=6379 -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_APP_ROUTER_SETUP_ABOVE> -name shipyard_lb shipyard/lb
 ```
 
 However, for public production installations it is strongly recommended to
