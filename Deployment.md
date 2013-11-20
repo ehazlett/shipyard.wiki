@@ -112,8 +112,7 @@ can omit the SSL options and run with HTTP only:
 ```
 docker run -i -t -d \
     -p 80:80 \
-    -e REDIS_HOST=10.0.0.5 \
-    -e REDIS_PORT=6379 \
+    -link shipyard_redis:redis
     -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_APP_ROUTER_SETUP_ABOVE> \
     -name shipyard_lb \
     shipyard/lb
@@ -130,8 +129,7 @@ container and thus making it available to Nginx.
 docker run -i -t -d \
     -p 80:80 \
     -p 443:443 \
-    -e REDIS_HOST=10.0.0.5 \
-    -e REDIS_PORT=6379 \
+    -link shipyard_redis:redis
     -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_APP_ROUTER_SETUP_ABOVE> \
     -name shipyard_lb \
     -v /opt/ssl:/opt/ssl \
@@ -141,8 +139,10 @@ docker run -i -t -d \
 ```
 
 This will create a new `shipyard/lb` container with the environment variables
-needed to connect to the `shipyard/redis` container and expose the host
-ports `80` and optionally `443` if you enabled SSL.
+needed to connect to the `shipyard/router`container.  It will also use the
+`link` functionality to automatically connect to the `shipyard/redis`
+container.  It exposes the host ports `80` and optionally `443` if you enabled
+SSL.
 
 # Part 4: Shipyard Database
 Shipyard uses PostgreSQL for the database.  You can use other database engines.
