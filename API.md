@@ -233,6 +233,39 @@ Response
 
 `HTTP/1.1 204 OK`
 
+### GET /containers/\<id\>/stop/
+Stop a container
+
+Request
+
+`GET /containers/1/stop/ HTTP/1.1`
+
+Response
+
+`HTTP/1.1 204 OK`
+
+### GET /containers/\<id\>/restart/
+Restart a container
+
+Request
+
+`GET /containers/1/restart/ HTTP/1.1`
+
+Response
+
+`HTTP/1.1 204 OK`
+
+### GET /containers/\<id\>/destroy/
+Destroy a container
+
+Request
+
+`GET /containers/1/destroy/ HTTP/1.1`
+
+Response
+
+`HTTP/1.1 204 OK`
+
 ## Applications
 
 ### GET /applications/
