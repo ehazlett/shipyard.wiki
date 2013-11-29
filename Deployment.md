@@ -128,7 +128,7 @@ container and thus making it available to Nginx.
 ```
 docker run -i -t -d \
     -p 80:80 \
-    -p 443:443 \
+    -p 444:443 \
     -link shipyard_redis:redis
     -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_APP_ROUTER_SETUP_ABOVE> \
     -name shipyard_lb \
@@ -199,7 +199,7 @@ Shipyard application container.
 The Shipyard image is built to be very flexible.  By default, it runs all
 components of the system for demonstration and testing.  However, in the
 production environment we do not need Nginx, Hipache, Redis, etc.  We can
-launch Shipyard with varying arguments to just launch the `app` and `worker`, etc.
+launch Shipyard with varying arguments to just launch the `app` and `master-worker`, etc.
 This makes it very easy to scale various components of the system.  For
 example, you could launch multiple `app` frontends for capacity or several
 backend `worker` instances for more queue handling.
@@ -213,27 +213,15 @@ Host: `10.0.0.10`
 docker run -i -t -d -p 5000:5000 \
     -e REDIS_HOST=10.0.0.5 \
     -e REDIS_PORT=6379 \
-    -e DB_TYPE=postgresql_psycopg2 \
-    -e DB_HOST=10.0.0.10 \
-    -e DB_NAME=<DB_NAME_FROM_DB_SETUP_ABOVE> \
-    -e DB_USER=<DB_USER_FROM_DB_SETUP_ABOVE> \
-    -e DB_PORT=<DB_PORT_FROM_DB_SETUP_ABOVE> \
-    -e DB_PASS=<DB_PASS_FROM_DB_SETUP_ABOVE> \
+    -link shipyard_db:db \
     -e ADMIN_PASS=<YOUR_OWN_SHIPYARD_ADMIN_PASSWORD> \
-    -e EXTRA_CMD="apt-get install -y libpq-dev" \
-    -e EXTRA_REQUIREMENTS=psycopg2 \
-    shipyard/shipyard app worker
+    shipyard/shipyard app master-worker
 ```
 
 This will create a `shipyard/shipyard` container with the environment variables
-needed to connect to `shipyard/redis` and `shipyard/db`.  Make sure to use
-the connection details from the `shipyard/db` setup.  You can also use your
-own database by replacing the `DB_*` settings with your own.  As you can see
-in the command you can use the `-e EXTRA_CMD` option to install any extra
-needed supporting packages (in our case the Postgres dev libraries) as well as
-the `-e EXTRA_REQUIREMENTS` option to install any extra Python packages in the
-Shipyard virtualenv (in our case the `psycopg2` Postgres bindings).  Also,
-specify your own password for `-e ADMIN_PASS` as this will be used to login
+needed to connect to `shipyard/redis` and a link to `shipyard/db`.  You can also use
+your own database by specifying `DB_*` settings with your own.  See the `run.sh` script for details.
+Also, specify your own password for `-e ADMIN_PASS` as this will be used to login
 to your Shipyard instance.
 
 You should now be able to login to `http://10.0.0.10:5000` using `admin` for
