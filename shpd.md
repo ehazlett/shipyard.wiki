@@ -8,4 +8,4 @@ Visit http://shpd.io and login with either Github or Twitter (for the moment).  
 If you used "foo" for the "prefix", the domain would be "foo.apps.shpd.io" along with the wildcard.  So you could create any app under the "foo.apps.shpd.io" domain.  For instance you could create a Shipyard application using the domain "myapp.foo.apps.shpd.io" and it would resolve to your Shipyard instance.
 
 # Disclosure
-This is a free service provided by (Arcus)[http://arcus.io].  Please do not abuse the service.  We reserve the right to revoke access to anyone abusing the service.
+This is a free service provided by [Arcus](http://arcus.io).  Please do not abuse the service.  We reserve the right to revoke access to anyone abusing the service.
