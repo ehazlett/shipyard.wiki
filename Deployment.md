@@ -22,13 +22,14 @@ environment.
         |                       | Host Port Mappings:
         |   shipyard/redis      | 
         |   shipyard/lb         | 80   (shipyard/lb)
-        |                       | 443  (shipyard/lb)
-        |   IP: 10.0.0.5        | 6379 (shipyard/redis)
+        |   shipyard/router     | 443  (shipyard/lb)
+        |                       | 6379 (shipyard/redis)
+        |   IP: 10.0.0.5        |
+        |                       |
         +-----------+-----------+ 
                     |
         +-----------v-----------+
         |                       |
-        |   shipyard/router     |
         |   shipyard/db         |
         |   shipyard/shipyard   |
         |                       |
@@ -71,13 +72,12 @@ layer.
 
 ## Launch Application Router
 
-Host: `10.0.0.10`
+Host: `10.0.0.5`
 
 ```
 docker run -i -t -d \
     -p 80 \
-    -e REDIS_HOST=10.0.0.5 \
-    -e REDIS_PORT=6379 \
+    -link shipyard_redis:redis \
     -name shipyard_router \
     shipyard/router
 ```
@@ -85,18 +85,6 @@ docker run -i -t -d \
 This will create a new `shipyard/router` container with the environment
 variables needed to connect to the `shipyard/redis` container and expose the
 container port `80` as a NAT port.
-
-We will need the NAT port of the router for use with the Shipyard Load
-Balancer.
-
-Host: `10.0.0.10`
-
-```
-docker port shipyard_router 80
-```
-
-This will output somethink similar to `0.0.0.0:<PORT>`.  Make note of the
-`<PORT>` number (i.e. 49153) for later.
 
 # Part 3: Load Balancer
 Shipyard uses Nginx for load balancing and SSL termination as well as proxying
@@ -112,8 +100,8 @@ can omit the SSL options and run with HTTP only:
 ```
 docker run -i -t -d \
     -p 80:80 \
-    -link shipyard_redis:redis
-    -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_APP_ROUTER_SETUP_ABOVE> \
+    -link shipyard_redis:redis \
+    -link shipyard_router:app_router \
     -name shipyard_lb \
     shipyard/lb
 ```
@@ -130,7 +118,7 @@ docker run -i -t -d \
     -p 80:80 \
     -p 444:443 \
     -link shipyard_redis:redis
-    -e APP_ROUTER_UPSTREAMS=10.0.0.10:<PORT_FROM_APP_ROUTER_SETUP_ABOVE> \
+    -link shipyard_router:app_router \
     -name shipyard_lb \
     -v /opt/ssl:/opt/ssl \
     -e SSL_CERT_PATH=/opt/ssl/mycert.crt \
@@ -138,10 +126,9 @@ docker run -i -t -d \
     shipyard/lb
 ```
 
-This will create a new `shipyard/lb` container with the environment variables
-needed to connect to the `shipyard/router`container.  It will also use the
-`link` functionality to automatically connect to the `shipyard/redis`
-container.  It exposes the host ports `80` and optionally `443` if you enabled
+This will create a new `shipyard/lb` container with links
+needed to connect automatically to the `shipyard/router` and `shipyard/redis`
+containers.  It exposes the host ports `80` and optionally `443` if you enabled
 SSL.
 
 # Part 4: Shipyard Database
@@ -220,9 +207,9 @@ docker run -i -t -d -p 5000:5000 \
 
 This will create a `shipyard/shipyard` container with the environment variables
 needed to connect to `shipyard/redis` and a link to `shipyard/db`.  You can also use
-your own database by specifying `DB_*` settings with your own.  See the `run.sh` script for details.
-Also, specify your own password for `-e ADMIN_PASS` as this will be used to login
-to your Shipyard instance.
+your own database by specifying `DB_*` settings with your own.  See the 
+`run.sh` script for details. Also, specify your own password for 
+`-e ADMIN_PASS` as this will be used to login to your Shipyard instance.
 
 You should now be able to login to `http://10.0.0.10:5000` using `admin` for
 the username and the password you specified for `-e ADMIN_PASS`.
