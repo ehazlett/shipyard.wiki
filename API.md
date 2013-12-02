@@ -20,6 +20,19 @@ or with an `Authorization` header in the format `Authorization: ApiKey <username
 Example
 `curl -H 'Authorization: ApiKey admin:12345' http://127.0.0.1:8000/api/v1/containers`
 
+You can find your API key by sending a `POST` with username and password to `/api/login`.  For example:
+
+`curl -d "username=admin&password=foo" http://localhost:8000/api/login`
+
+```
+{
+    "api_key": "1234567890abcdefghijklmnop",
+    "email": "admin@local.net",
+    "status": "success",
+    "username": "admin"
+}
+```
+
 # Endpoints
 
 ## Containers
