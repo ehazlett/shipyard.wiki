@@ -146,8 +146,9 @@ POST /containers/ HTTP/1.1
 Content-Type: application/json
 
 {
-        "image": "base",
-        "command": "/bin/bash",
+        "image": "myimage",
+        "command": "nginx -c /etc/nginx/nginx.conf",
+        "ports": ["80"],
         "hosts": ["/api/v1/hosts/1/"]
 }
 ```
@@ -157,6 +158,12 @@ Response
 ```
 HTTP/1.1 201 OK
 ```
+
+You can pass an optional `wait` parameter to wait until the container is responding.
+This is only valid for containers that expose ports.
+
+You can also pass the same key/value names as the Docker arguments and the API
+will pass those through.
 
 ### GET /containers/\<id\>/
 Get container details
@@ -331,7 +338,10 @@ Content-Type: application/json
         "description": "This is a test application",
         "domain_name": "api-test.example.com",
         "backend_port": 80,
-        "protocol": "http",
+         "containers": [
+             "/api/v1/containers/1/"
+         ],
+        "protocol": "http"
 }
 ```
 
