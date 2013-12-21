@@ -8,7 +8,7 @@ for details.  Once you have at least one Docker host, come back.
 # Docker Host Configuration
 Before we can use Shipyard you must configure the Docker host(s).  Since Shipyard
 is meant for multi-host management, we need to make sure that Docker is setup
-to listen on TCP so Shipyard can management them remotely.
+to listen on TCP so Shipyard can manage them remotely.
 
 To setup the Docker host for remote management, start Docker with the following
 options:
