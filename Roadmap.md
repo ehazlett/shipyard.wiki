@@ -7,3 +7,4 @@ This lays out the general direction the project is heading.  It is not strict by
 * Application Recycling (#33): creates new containers of same specs, binds to application, and removes old containers
 * Container Hooks (#54) (pre/post action hooks i.e. run something on host, etc. when container is started, stopped, etc.)
 * Container Migration (#49) (move a container to a new docker host)
+* Image Catalog (pre-defined images for quickstart - i.e. redis, elasticsearch, pg, etc.)
