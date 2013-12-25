@@ -8,3 +8,4 @@ This lays out the general direction the project is heading.  It is not strict by
 * Container Hooks (#54) (pre/post action hooks i.e. run something on host, etc. when container is started, stopped, etc.)
 * Container Migration (#49) (move a container to a new docker host)
 * Image Catalog (pre-defined images for quickstart - i.e. redis, elasticsearch, pg, etc.)
+* Private Registry
