@@ -1,4 +1,5 @@
 * [QuickStart](https://github.com/shipyard/shipyard/wiki/QuickStart)
+* [Agent](https://github.com/shipyard/shipyard/wiki/Agent)
 * [API Documentation](https://github.com/shipyard/shipyard/wiki/API)
 * [Production Deployment](https://github.com/shipyard/shipyard/wiki/Deployment)
 * [Shipyard Roadmap](https://github.com/shipyard/shipyard/wiki/Roadmap)
