@@ -8,10 +8,10 @@ http://www.docker.io/gettingstarted/ if you need help.
 For a basic production setup two hosts is recommended.  Both hosts run
 Docker and use containers for the services.  We also will deploy using
 host volume mappings to externalize various data.  We plan to release a
-utility that will automate almost this entire process.  However, we believe it 
+utility that will automate this process.  However, we believe it 
 is best practice to know how the system is configured underneath.
 
-This is a simple graph of the base production setup.  This assumes you have
+This is a simple diagram of the base production setup.  This assumes you have
 two Docker hosts with the specified IPs and a `/data` directory on the hosts
 for persistent externalized data.  Substitute your own for your
 environment.
