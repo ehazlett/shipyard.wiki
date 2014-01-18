@@ -2,21 +2,25 @@ This explains the process of migrating to the new Shipyard Agent setup.  The Shi
 
 This guide assumes you are running Shipyard as a Docker container (`shipyard/shipyard`).
 
-1. Backup
+# Backup
 The first thing is to make sure you backup your Shipyard database.  If you are using SQLite you can just copy the `shipyard.db` file.  If you are using Postgres or MySQL make sure you back them up using the appropriate tools.
 
-2. Update Image
+# Update Image
 Next, we will pull the latest Shipyard image from the Docker Index:
 
 ```
 docker pull shipyard/shipyard
 ```
 
-3. Start New Container
+# Start New Container
+
+## Using Docker links
 If you are using Docker links to connect a `shipyard/db` container with your `shipyard/shipyard` container, you simply need to run a new `shipyard/shipyard` instance and link it to the DB.  The database will be automatically migrated.
 
+## Using External Database
 If you are using an external database you will need to pass the environment variables to the new Shipyard container (via `docker run`) and the database will be migrated.
 
+## Using SQLite Database
 If you are using a SQLite database, you will need to do the following:
 
 ```
@@ -30,7 +34,7 @@ This will copy the old database, start a new container with a host volume to `/d
 
 If you need help, consult the Docker help or feel free to jump in IRC.
 
-4. Start Agent
+# Agent
 When you login to your updated Shipyard instance you will not see any containers, images, applications, hosts, etc.  This is normal.  **Your applications are OK**.  There is a data migration that takes care of keeping the applications assigned to the correct containers but we need the agent to report those back to Shipyard so they show up.
 
 Download and install the Shipyard Agent:
