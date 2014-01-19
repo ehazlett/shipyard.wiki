@@ -10,20 +10,18 @@ Before we can use Shipyard you must configure the Docker host(s).  Since Shipyar
 is meant for multi-host management, we need to make sure that Docker is setup
 to listen on TCP so Shipyard can manage them remotely.
 
-To setup the Docker host for remote management, start Docker with the following
-options:
+To setup the Docker host for the shipyard agent, start Docker with the following
+options if you are using Debian or Ubuntu (you can also edit `/etc/default/docker` and add these to `DOCKER_OPTS`):
 
-`-d -H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock`
+`-d -H tcp://127.0.0.1:4243 -H unix:///var/run/docker.sock`
 
-This will enable both the socket support and TCP.
+This will enable both the socket support and TCP on localhost.
 
-If you are installing on Ubuntu you can edit `/etc/init/docker.conf` and change
-how it starts to above.
+You will also need to make sure port 4500 (or whichever you use for the agent below) is open to the Shipyard host.
 
 ### Security Note
 Currently there is no authentication in Docker itself.  Since Shipyard needs
-to remotely manage the hosts, you must make sure to keep them on a private network
-otherwise any host will be able to connect to them.
+to remotely manage the hosts, you must make sure to keep them secured through firewall or other methods.  We are working on authentication in the agent to alleviate this in the near future.
 
 # Shipyard
 Once you have Docker installed and running, pull in the latest Shipyard image:
@@ -32,7 +30,7 @@ Once you have Docker installed and running, pull in the latest Shipyard image:
 
 `docker run -i -t -d -p 80:80 -p 8000:8000 shipyard/shipyard`
 
-Shipyard will be accessable via port `8000`, and port `80` will be redirected to the `hipache` instance allowing you to use the [Applications](Applications) feature within Shipyard.
+Shipyard will be accessible via port `8000`, and port `80` will be redirected to the `hipache` instance allowing you to use the [Applications](Applications) feature within Shipyard.
 
 If you wish to run without the Applications functionality, then remove `-p 80:80` from your run command.
 
@@ -47,10 +45,7 @@ Once you have Shipyard running, login using the default credentials:
 If you have trouble connecting to the Shipyard container make sure you have update UFW (http://docs.docker.io/en/latest/installation/ubuntulinux/#docker-and-ufw).
 
 ## Hosts
-Shipyard is intended to manage remote hosts.  To add one, click "Hosts" on the left.
-Enter a name, hostname/ip (use the public or an internal accessible address or name, *not*
-127.0.0.1) and the port and click "Add".  You can now manage that host with
-Shipyard.
+To add a host, simply install the agent and register/run.
 
 ## Images
 Shipyard can manage docker images.  You can either import from the Docker registry
