@@ -57,6 +57,8 @@ It will output an "agent key".  You will then need to authorize the host in
 Shipyard.  Login to your Shipyard instance and select "Hosts".  Click on the 
 action menu for the host and select "Authorize Host".
 
+Make sure you have port 4500 (configurable on command line) in order for Shipyard to communicate with the agent for proxy requests to Docker.
+
 Once authorized, you can start the agent:
 
 `shipyard-agent -url http://myshipyardhost -key 1234567890qwertyuiop`
