@@ -203,3 +203,38 @@ your own database by specifying `DB_*` settings with your own.  See the
 You should now be able to login to `http://10.0.0.10:5000` using `admin` for
 the username and the password you specified for `-e ADMIN_PASS`.
 
+# Agent
+The Shipyard Agent is responsible for collecting local Docker information (containers, images, etc.) and pushing it to the Shipyard web app.  You will not be able to use Shipyard until you have the agent installed.
+
+## Installation
+Download and install the Shipyard Agent:
+
+Check the [Shipyard Agent Releases](https://github.com/shipyard/shipyard-agent/releases) for the latest build.
+
+`curl https://github.com/shipyard/shipyard-agent/releases/download/<release>/shipyard-agent -L -o /usr/local/bin/shipyard-agent`
+
+You may need to make it executable:
+
+`chmod +x /usr/local/bin/shipyard-agent`
+
+Test to make sure the agent is working:
+
+`shipyard-agent -version`
+
+Register with your Shipyard instance:
+
+`shipyard-agent -url http://myshipyardhost:port -register`
+
+It will output an "agent key".  You will then need to authorize the host in 
+Shipyard.  Login to your Shipyard instance and select "Hosts".  Click on the 
+action menu for the host and select "Authorize Host".
+
+## Access
+Make sure you have port 4500 (configurable on command line) in order for Shipyard to communicate with the agent for proxy requests to Docker.
+
+## Authorization
+Once authorized, you can start the agent:
+
+`shipyard-agent -url http://myshipyardhost:port -key 1234567890qwertyuiop`
+
+You should now be able to see all containers, images, applications, etc.
