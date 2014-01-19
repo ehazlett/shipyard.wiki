@@ -3,12 +3,9 @@ The Shipyard agent is a Go based application that provides a bridge between Ship
 
 # TL;DR
 * Download the latest agent from https://github.com/shipyard/shipyard-agent/releases to the Docker host
-* `shipyard-agent -url https://my-shipyard-host -register`
-* `shipyard-agent -url https://my-shipyard-host -key 1234567890abcdefg`
+* `shipyard-agent -url https://my-shipyard-host:port -register`
+* `shipyard-agent -url https://my-shipyard-host:port -key 1234567890abcdefg`
 * Authorize the host in Shipyard
-
-# Security
-Security is a major focus in the agent.  Docker is configured to listen on the localhost and then the agent communicates with it locally.  During registration, there is a key exchange.  These keys are required for all communication between Shipyard and the agent.
 
 # Installation
 Releases are created on Github (https://github.com/shipyard/shipyard-agent/releases).  It is a single binary that can be downloaded to the Docker host.  We recommend to use a process manager such as supervisor to manage the process.
