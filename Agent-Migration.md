@@ -2,15 +2,8 @@ This explains the process of migrating to the new Shipyard Agent setup.  The Shi
 
 This guide assumes you are running Shipyard as a Docker container (`shipyard/shipyard`).
 
-# Backup
+# Backup Database
 The first thing is to make sure you backup your Shipyard database.  If you are using SQLite you can just copy the `shipyard.db` file.  If you are using Postgres or MySQL make sure you back them up using the appropriate tools.
-
-# Update Image
-Next, we will pull the latest Shipyard image from the Docker Index:
-
-```
-docker pull shipyard/shipyard
-```
 
 # Backup Current Shipyard
 You will need to stop and remove the existing container if you are using links as there can only be one container with the name.
@@ -24,6 +17,14 @@ docker stop <shipyard-container-id-or-name>
 # you only need to rm if you are using links and the container is named
 docker rm <shipyard-container-id-or-name>
 ```
+
+# Update Image
+Next, we will pull the latest Shipyard image from the Docker Index:
+
+```
+docker pull shipyard/shipyard
+```
+
 # Start New Container
 
 ## Using Docker links
