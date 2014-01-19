@@ -12,6 +12,18 @@ Next, we will pull the latest Shipyard image from the Docker Index:
 docker pull shipyard/shipyard
 ```
 
+# Backup Current Shipyard
+You will need to stop and remove the existing container if you are using links as there can only be one container with the name.
+
+To be safe, you might want to commit your existing Shipyard container to a temporary image just in case you need to get it back (`docker commit <container-id> shipyard-backup`).  As a convenience, we have created the `shipyard/shipyard:legacy` image that is the latest master revision before the agent.  You should be able to use this to recover in the event of a problem.
+
+Once you are comfortable with your backups, you will need to remove the existing container:
+
+```
+docker stop <shipyard-container-id-or-name>
+# you only need to rm if you are using links and the container is named
+docker rm <shipyard-container-id-or-name>
+```
 # Start New Container
 
 ## Using Docker links
