@@ -87,5 +87,7 @@ Once authorized, you can start the agent:
 
 You should now be able to see all containers, images, applications, etc.  and the applications will still have the same container mappings, etc.
 
+It is recommended to run the Shipyard Agent with a process manager such as supervisor.  Contact us in IRC if you have questions.
+
 # Help
 If you run into issues, please do not hesitate to jump on IRC (`#shipyard` on freenode)
