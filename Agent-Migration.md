@@ -59,7 +59,7 @@ When you login to your updated Shipyard instance you will not see any containers
 ## Installation
 Download and install the Shipyard Agent:
 
-`curl https://github.com/shipyard/shipyard-agent/releases/download/v0.0.5/shipyard-agent -L -o /usr/local/bin/shipyard-agent`
+`curl https://github.com/shipyard/shipyard-agent/releases/download/v0.0.6/shipyard-agent -L -o /usr/local/bin/shipyard-agent`
 
 You may need to make it executable:
 
