@@ -203,7 +203,7 @@ your own database by specifying `DB_*` settings with your own.  See the
 You should now be able to login to `http://10.0.0.10:5000` using `admin` for
 the username and the password you specified for `-e ADMIN_PASS`.
 
-# Agent
+# Part 6: Agent
 The Shipyard Agent is responsible for collecting local Docker information (containers, images, etc.) and pushing it to the Shipyard web app.  You will not be able to use Shipyard until you have the agent installed.
 
 ## Installation
