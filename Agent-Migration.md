@@ -50,6 +50,7 @@ If you need help, consult the Docker help or feel free to jump in IRC.
 # Agent
 When you login to your updated Shipyard instance you will not see any containers, images, applications, hosts, etc.  This is normal.  **Your applications are OK**.  There is a data migration that takes care of keeping the applications assigned to the correct containers but we need the agent to report those back to Shipyard so they show up.
 
+## Installation
 Download and install the Shipyard Agent:
 
 `curl https://github.com/shipyard/shipyard-agent/releases/download/v0.0.5/shipyard-agent -L -o /usr/local/bin/shipyard-agent`
@@ -70,12 +71,15 @@ It will output an "agent key".  You will then need to authorize the host in
 Shipyard.  Login to your Shipyard instance and select "Hosts".  Click on the 
 action menu for the host and select "Authorize Host".
 
+## Access
 Make sure you have port 4500 (configurable on command line) in order for Shipyard to communicate with the agent for proxy requests to Docker.
 
+## Authorization
 Once authorized, you can start the agent:
 
 `shipyard-agent -url http://myshipyardhost -key 1234567890qwertyuiop`
 
 You should now be able to see all containers, images, applications, etc.  and the applications will still have the same container mappings, etc.
 
+# Help
 If you run into issues, please do not hesitate to jump on IRC (`#shipyard` on freenode)
