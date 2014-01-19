@@ -54,7 +54,7 @@ This will copy the old database, start a new container with a host volume to `/d
 If you need help, consult the Docker help or feel free to jump in IRC.
 
 # Agent
-When you login to your updated Shipyard instance you will not see any containers, images, applications, hosts, etc.  This is normal.  **Your applications are OK**.  There is a data migration that takes care of keeping the applications assigned to the correct containers but we need the agent to report those back to Shipyard so they show up.
+When you login to your updated Shipyard instance you will not see any containers, images, applications, hosts, etc.  **This is normal.**  Your applications are OK.  There is a data migration that takes care of keeping the applications assigned to the correct containers but we need the agent to report those back to Shipyard so they show up.
 
 ## Installation
 Download and install the Shipyard Agent:
