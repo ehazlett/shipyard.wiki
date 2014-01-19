@@ -30,6 +30,12 @@ docker pull shipyard/shipyard
 ## Using Docker links
 If you are using Docker links to connect a `shipyard/db` container with your `shipyard/shipyard` container, you simply need to run a new `shipyard/shipyard` instance and link it to the DB.  The database will be automatically migrated.
 
+You can start the new container as follows (add/replace any extra parameters you need):
+
+```
+docker run -i -t -d -name shipyard -p 8000:8000 -link shipyard_db:db -link shipyard_redis:redis shipyard/shipyard app master-worker
+```
+
 ## Using External Database
 If you are using an external database you will need to pass the environment variables to the new Shipyard container (via `docker run`) and the database will be migrated.
 
