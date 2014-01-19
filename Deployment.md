@@ -204,7 +204,7 @@ You should now be able to login to `http://10.0.0.10:5000` using `admin` for
 the username and the password you specified for `-e ADMIN_PASS`.
 
 # Part 6: Agent
-The Shipyard Agent is responsible for collecting local Docker information (containers, images, etc.) and pushing it to the Shipyard web app.  You will not be able to use Shipyard until you have the agent installed.
+The Shipyard Agent is responsible for collecting local Docker information (containers, images, etc.) and pushing it to the Shipyard web app.  You will not be able to use Shipyard until you have the agent installed and you will need the agent installed on each Docker host you want to manage.  To add additional Docker hosts to Shipyard, simply install the agent and register it with Shipyard.
 
 ## Installation
 Download and install the Shipyard Agent:
