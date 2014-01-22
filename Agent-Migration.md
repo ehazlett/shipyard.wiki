@@ -57,9 +57,9 @@ If you need help, consult the Docker help or feel free to jump in IRC.
 When you login to your updated Shipyard instance you will not see any containers, images, applications, hosts, etc.  **This is normal.**  Your applications are OK.  There is a data migration that takes care of keeping the applications assigned to the correct containers but we need the agent to report those back to Shipyard so they show up.
 
 ## Installation
-Download and install the Shipyard Agent:
+Download and install the Shipyard Agent (visit https://github.com/shipyard/shipyard-agent/releases for the latest release):
 
-`curl https://github.com/shipyard/shipyard-agent/releases/download/v0.0.6/shipyard-agent -L -o /usr/local/bin/shipyard-agent`
+`curl https://github.com/shipyard/shipyard-agent/releases/download/<release>/shipyard-agent -L -o /usr/local/bin/shipyard-agent`
 
 You may need to make it executable:
 
