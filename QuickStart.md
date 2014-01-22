@@ -45,7 +45,7 @@ Once you have Shipyard running, login using the default credentials:
 If you have trouble connecting to the Shipyard container make sure you have update UFW (http://docs.docker.io/en/latest/installation/ubuntulinux/#docker-and-ufw).
 
 ## Hosts
-To add a host, simply install the agent and register/run.
+To add a host, simply install the [Shipyard Agent](https://github.com/shipyard/shipyard-agent) and register/run.
 
 ## Images
 Shipyard can manage docker images.  You can either import from the Docker registry
