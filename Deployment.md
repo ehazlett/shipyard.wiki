@@ -147,7 +147,7 @@ Host: `10.0.0.10`
 ```
 docker run -i -t -d \
     -p 5432 \
-    -e DB_PASS=mypass
+    -e DB_PASS=mypass \
     -name shipyard_db \
     shipyard/db
 ```
