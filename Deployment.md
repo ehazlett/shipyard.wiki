@@ -55,7 +55,7 @@ Host: `10.0.0.5`
 
 ```
 docker run -i -t -d \
-    -p 6379:6379 
+    -p 6379:6379 \
     -name shipyard_redis \
     shipyard/redis
 ```
