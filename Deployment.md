@@ -221,6 +221,14 @@ Test to make sure the agent is working:
 
 `shipyard-agent -version`
 
+Note: If you are on a RedHat like distro (CentOS, Fedora, etc.) and receive this error:
+
+```
+shipyard-agent: error while loading shared libraries: libdevmapper.so.1.02.1: cannot open shared object file: No such file or directory
+```
+
+See this thread https://github.com/shipyard/shipyard/issues/134#issuecomment-33288700
+
 Register with your Shipyard instance:
 
 `shipyard-agent -url http://myshipyardhost:port -register`
