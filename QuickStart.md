@@ -45,7 +45,14 @@ Once you have Shipyard running, login using the default credentials:
 If you have trouble connecting to the Shipyard container make sure you have update UFW (http://docs.docker.io/en/latest/installation/ubuntulinux/#docker-and-ufw).
 
 ## Hosts
-To add a host, simply install the [Shipyard Agent](https://github.com/shipyard/shipyard-agent) and register/run.
+To add a host, simply install the [Shipyard Agent](https://github.com/shipyard/shipyard-agent) and register/run:
+
+* Download the latest agent from https://github.com/shipyard/shipyard-agent/releases to the Docker host
+* `shipyard-agent -url https://my-shipyard-host:port -register`
+* `shipyard-agent -url https://my-shipyard-host:port -key 1234567890abcdefg`
+* Authorize the host in Shipyard
+
+See [Shipyard Agent](https://github.com/shipyard/shipyard-agent) for more information.
 
 ## Images
 Shipyard can manage docker images.  You can either import from the Docker registry
@@ -55,7 +62,7 @@ Pull a sample image by logging into Shipyard and navigating to the "Images" link
 on the left.  On the right, click the "Import" button.  Enter `ehazlett/py-helloworld`
 and click "Import".  It will take a few min depending on your network speed (total
 download is about 300MB if you do not have any of the base images).
-You can refresh the page to check the import.
+You can refresh the page to check the import.  Note:  pulling images may take a few minutes depending on your connection speed.
 
 Once the import is complete, click the "Containers" link.  On the right click
 "Create".  In the first dropdown, select the `ehazlett/py-helloworld` image.  In the "Ports" text field enter 8000.  Scroll to the bottom and in the "Hosts" section, select your docker host and click "Create".
