@@ -13,7 +13,7 @@ to listen on TCP so Shipyard can manage them remotely.
 To setup the Docker host for the shipyard agent, start Docker with the following
 options if you are using Debian or Ubuntu (you can also edit `/etc/default/docker` and add these to `DOCKER_OPTS`):
 
-`-H tcp://127.0.0.1:4243 -H unix:///var/run/docker.sock`
+`-H tcp://127.0.0.1:4243 -H unix://var/run/docker.sock`
 
 For Redhat or CentOS edit `/etc/sysconfig/docker`
 
