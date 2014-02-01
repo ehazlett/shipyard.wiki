@@ -13,7 +13,7 @@ to listen on TCP so Shipyard can manage them remotely.
 To setup the Docker host for the shipyard agent, start Docker with the following
 options if you are using Debian or Ubuntu (you can also edit `/etc/default/docker` and add these to `DOCKER_OPTS`):
 
-`-d -H tcp://127.0.0.1:4243 -H unix:///var/run/docker.sock`
+`-H tcp://127.0.0.1:4243 -H unix:///var/run/docker.sock`
 
 For Redhat or CentOS edit `/etc/sysconfig/docker`
 
@@ -30,15 +30,9 @@ Currently there is no authentication in Docker itself.  Since Shipyard needs
 to remotely manage the hosts, you must make sure to keep them secured through firewall or other methods.  We are working on authentication in the agent to alleviate this in the near future.
 
 # Shipyard
-Once you have Docker installed and running, pull in the latest Shipyard image:
+Once you have Docker installed and running, simply use the [Shipyard Deploy](https://github.com/shipyard/shipyard-deploy) image to deploy a local Shipyard stack.  This will start five containers (redis, lb, router, db, and shipyard).
 
-`docker pull shipyard/shipyard`
-
-`docker run -i -t -d -p 80:80 -p 8000:8000 shipyard/shipyard`
-
-Shipyard will be accessible via port `8000`, and port `80` will be redirected to the `hipache` instance allowing you to use the [Applications](Applications) feature within Shipyard.
-
-If you wish to run without the Applications functionality, then remove `-p 80:80` from your run command.
+`docker run -i -t -v /var/run/docker.sock:/docker.sock shipyard/deploy setup`
 
 Once you have Shipyard running, login using the default credentials:
 
