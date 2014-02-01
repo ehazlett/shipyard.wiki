@@ -17,9 +17,9 @@ options if you are using Debian or Ubuntu (you can also edit `/etc/default/docke
 
 For Redhat or CentOS edit `/etc/sysconfig/docker`
 
-change: other_args=""
+change: `other_args=""`
 
-to: other_args="-H tcp://127.0.0.1:4243 -H unix:///var/run/docker.sock"
+to: `other_args="-H tcp://127.0.0.1:4243 -H unix://var/run/docker.sock"`
 
 This will enable both the socket support and TCP on localhost.
 
