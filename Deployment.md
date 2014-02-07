@@ -186,7 +186,7 @@ configuration.  This is sufficient for most environments.
 Host: `10.0.0.10`
 
 ```
-docker run -i -t -d -p 5000:5000 \
+docker run -i -t -d -p 8000:8000 \
     -e REDIS_HOST=10.0.0.5 \
     -e REDIS_PORT=6379 \
     -link shipyard_db:db \
@@ -200,7 +200,7 @@ your own database by specifying `DB_*` settings with your own.  See the
 `run.sh` script for details. Also, specify your own password for 
 `-e ADMIN_PASS` as this will be used to login to your Shipyard instance.
 
-You should now be able to login to `http://10.0.0.10:5000` using `admin` for
+You should now be able to login to `http://10.0.0.10:8000` using `admin` for
 the username and the password you specified for `-e ADMIN_PASS`.
 
 # Part 6: Agent
