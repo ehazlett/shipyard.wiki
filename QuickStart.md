@@ -48,8 +48,8 @@ If you have trouble connecting to the Shipyard container make sure you have upda
 To add a host, simply install the [Shipyard Agent](https://github.com/shipyard/shipyard-agent) and register/run:
 
 * Download the latest agent from https://github.com/shipyard/shipyard-agent/releases to the Docker host
-* `shipyard-agent -url https://my-shipyard-host:port -register`
-* `shipyard-agent -url https://my-shipyard-host:port -key 1234567890abcdefg`
+* `shipyard-agent -url http://my-shipyard-host:port -register`
+* `shipyard-agent -url http://my-shipyard-host:port -key 1234567890abcdefg`
 * Authorize the host in Shipyard
 
 See [Shipyard Agent](https://github.com/shipyard/shipyard-agent) for more information.
