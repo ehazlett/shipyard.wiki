@@ -34,7 +34,7 @@ Once you have Docker installed and running, simply use the [Shipyard Deploy](htt
 
 `docker run -i -t -v /var/run/docker.sock:/docker.sock shipyard/deploy setup`
 
-Once you have Shipyard running, login using the default credentials:
+Once you have Shipyard running, login at http://\<docker-host-ip\>:8000 using the default credentials:
 
 * Username: `admin`
 * Password: `shipyard`
