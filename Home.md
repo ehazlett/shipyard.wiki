@@ -6,7 +6,7 @@
 * [Shipyard Roadmap](https://github.com/shipyard/shipyard/wiki/Roadmap)
 * [FAQ](https://github.com/shipyard/shipyard/wiki/FAQ)
 
-## Functionality Details
+## Application Details
 
 * Containers
 * Images
