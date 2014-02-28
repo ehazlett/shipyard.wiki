@@ -13,7 +13,7 @@ to listen on TCP so Shipyard can manage them remotely.
 To setup the Docker host for the shipyard agent, start Docker with the following
 options if you are using Debian or Ubuntu (you can also edit `/etc/default/docker` and add these to `DOCKER_OPTS`):
 
-`-H tcp://127.0.0.1:4243 -H unix://var/run/docker.sock`
+`-H tcp://127.0.0.1:4243 -H unix://var/run/docker.sock` - Note, this will only bind to the localhost address. If you would like to access the API tcp port externally replace 127.0.0.1 with 0.0.0.0.
 
 For Redhat or CentOS edit `/etc/sysconfig/docker`
 
@@ -70,4 +70,3 @@ After launch you will see the new container in the "Containers" section.  Click
 on the ID to see details.  In the bottom left the port mappings are listed.
 Click on the "Mapping" link.  This should open a new tab to the application.  You
 should see something like "Hello World from Flask".
-
