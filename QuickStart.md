@@ -19,7 +19,7 @@ For Redhat or CentOS edit `/etc/sysconfig/docker`
 
 change: `other_args=""`
 
-to: `other_args="-H tcp://127.0.0.1:4243 -H unix://var/run/docker.sock"`
+to: `other_args="-H tcp://127.0.0.1:4243 -H unix://var/run/docker.sock"` - Note, this will only bind to the localhost address. If you would like to access the API tcp port externally replace 127.0.0.1 with 0.0.0.0.
 
 This will enable both the socket support and TCP on localhost.
 
