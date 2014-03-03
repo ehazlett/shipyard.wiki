@@ -116,7 +116,7 @@ container and thus making it available to Nginx.
 ```
 docker run -i -t -d \
     -p 80:80 \
-    -p 444:443 \
+    -p 443:443 \
     -link shipyard_redis:redis
     -link shipyard_router:app_router \
     -name shipyard_lb \
