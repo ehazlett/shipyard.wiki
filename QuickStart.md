@@ -52,6 +52,8 @@ To add a host, simply install the [Shipyard Agent](https://github.com/shipyard/s
 * `shipyard-agent -url http://my-shipyard-host:port -key 1234567890abcdefg`
 * Authorize the host in Shipyard
 
+Note: make sure to configure the agent to run with a process manager of some sort.  The agent must run continuously to keep Shipyard updated.
+
 See [Shipyard Agent](https://github.com/shipyard/shipyard-agent) for more information.
 
 ## Images
