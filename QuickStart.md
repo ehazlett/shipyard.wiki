@@ -30,7 +30,7 @@ Currently there is no authentication in Docker itself.  Since Shipyard needs
 to remotely manage the hosts, you must make sure to keep them secured through firewall or other methods.  We are working on authentication in the agent to alleviate this in the near future.
 
 # Shipyard
-Once you have Docker installed and running, simply use the [Shipyard Deploy](https://github.com/shipyard/shipyard-deploy) image to deploy a local Shipyard stack.  This will start five containers (redis, lb, router, db, and shipyard).
+Once you have Docker installed and running, simply use the [Shipyard Deploy](https://github.com/shipyard/shipyard-deploy) image to deploy a local Shipyard stack.  This will start five containers (redis, db, router, lb, and shipyard).
 
 `docker run -i -t -v /var/run/docker.sock:/docker.sock shipyard/deploy setup`
 
