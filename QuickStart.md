@@ -21,7 +21,7 @@ change: `other_args=""`
 
 to: `other_args="-H tcp://127.0.0.1:4243 -H unix:///var/run/docker.sock"` - Note, this will only bind to the localhost address. If you would like to access the API tcp port externally replace 127.0.0.1 with 0.0.0.0.
 
-This will enable both the socket support and TCP on localhost.
+Once this is changed, restart the Docker daemon.  This will enable both the socket support and TCP on localhost.
 
 You will also need to make sure port 4500 (or whichever you use for the agent below) is open to the Shipyard host.
 
