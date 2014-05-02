@@ -147,6 +147,13 @@ Content-Type: application/json
 
 {
         "image": "myimage",
+        "name": "myapp",
+        "hostname": "myapp.com",
+        "description": "myapp",
+        "environment": [
+          "APP_NAME=myapp",
+          "APP_DOMAIN=myapp.com"
+        ],
         "command": "nginx -c /etc/nginx/nginx.conf",
         "ports": ["80"],
         "hosts": ["/api/v1/hosts/1/"]
@@ -156,7 +163,8 @@ Content-Type: application/json
 Response
 
 ```
-HTTP/1.1 201 OK
+HTTP/1.1 201 CREATED
+Location: http://127.0.0.1:8000/api/v1/containers/1/
 ```
 
 You can pass an optional `wait` parameter to wait until the container is responding.
@@ -164,6 +172,10 @@ This is only valid for containers that expose ports.
 
 You can also pass the same key/value names as the Docker arguments and the API
 will pass those through.
+
+Response will contain newly created container object (same as for `GET /containers/<id>/`). 
+
+**NOTE** : You can *not* use container for creating the application until `"synced": true`. 
 
 ### GET /containers/\<id\>/
 Get container details
@@ -176,9 +188,20 @@ Response
 
 ```
 {
-    "container_id": "a30aa78c8e34",
+    "container_id": "b1862885ea3041c0a5e372d61191acdb0e609b3a0f056a2c1f8ec8698e1914ab",
     "description": "",
-    "host": "/api/v1/hosts/1/",
+    "host": {
+        "agent_key": "9f3dc3a9ca5444a89f071bb13052298f",
+        "enabled": true,
+        "hostname": "127.0.0.1",
+        "id": 1,
+        "last_updated": "2014-05-02T09:43:56.088857",
+        "name": "docker-00",
+        "port": 4243,
+        "public_hostname": null,
+        "resource_uri": "/api/v1/hosts/1/"
+    },
+    "id": 1,
     "is_running": true,
     "meta": {
         "Args": [],
@@ -193,15 +216,23 @@ Response
             "Dns": null,
             "Domainname": "",
             "Entrypoint": null,
-            "Env": [],
-            "Hostname": "a30aa78c8e34",
+            "Env": [
+                "APP_NAME=myapp",
+                "APP_DOMAIN=myapp.com"
+            ],
+            "ExposedPorts": {
+                "80/tcp": {
+                }
+            },
+            "Hostname": "myapp.com",
             "Image": "base",
             "Memory": 0,
             "MemorySwap": 0,
+            "Name": "myapp",
             "NetworkDisabled": false,
+            "OnBuild": null,
             "OpenStdin": true,
             "PortSpecs": [],
-            "Privileged": false,
             "StdinOnce": false,
             "Tty": true,
             "User": "",
@@ -210,9 +241,26 @@ Response
             "WorkingDir": ""
         },
         "Created": "2013-10-10T04:49:46.34718954Z",
+        "Driver": "aufs",
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "Links": null,
+            "LxcConf": null,
+            "PortBindings": {
+                "80/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "49161"
+                    }
+                ]
+            },
+            "Privileged": false,
+            "PublishAllPorts": false
+        },
         "HostnamePath": "/var/lib/docker/containers/a30aa78c8e349f2d269febcab4ee621231c4b0bbdaf1bfc659565d35a7f45e25/hostname",
         "HostsPath": "/var/lib/docker/containers/a30aa78c8e349f2d269febcab4ee621231c4b0bbdaf1bfc659565d35a7f45e25/hosts",
-        "ID": "a30aa78c8e349f2d269febcab4ee621231c4b0bbdaf1bfc659565d35a7f45e25",
+        "Id": "a30aa78c8e349f2d269febcab4ee621231c4b0bbdaf1bfc659565d35a7f45e25",
         "Image": "b750fe79269d2ec9a3c593ef05b4332b1d1a02a62b4accb2c21d589ff2f5f2dc",
         "NetworkSettings": {
             "Bridge": "docker0",
@@ -222,23 +270,31 @@ Response
             "PortMapping": {
                 "Tcp": {},
                 "Udp": {}
+            },
+            "Ports": {
+                "80/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "49161"
+                    }
+                ]
             }
         },
         "Path": "/bin/bash",
         "ResolvConfPath": "/etc/resolv.conf",
         "State": {
             "ExitCode": 0,
+            "FinishedAt": "0001-01-01T00:00:00Z",
             "Ghost": false,
             "Pid": 12908,
             "Running": true,
             "StartedAt": "2013-10-10T04:49:46.384891487Z"
         },
-        "SysInitPath": "/usr/bin/docker",
-        "Volumes": {},
-        "VolumesRW": {}
+        "Volumes": {}
     },
     "protected": false,
-    "resource_uri": "/api/v1/containers/1/"
+    "resource_uri": "/api/v1/containers/1/",
+    "synced": true
 }
 ```
 
@@ -338,9 +394,9 @@ Content-Type: application/json
         "description": "This is a test application",
         "domain_name": "api-test.example.com",
         "backend_port": 80,
-         "containers": [
-             "/api/v1/containers/1/"
-         ],
+        "containers": [
+            "/api/v1/containers/1/"
+        ],
         "protocol": "http"
 }
 ```
@@ -348,7 +404,38 @@ Content-Type: application/json
 Response
 
 ```
-HTTP/1.1 201 OK
+HTTP/1.1 201 CREATED
+Location: http://127.0.0.1:8000/api/v1/applications/1/
+```
+
+Response will contain newly created application object (same as for `GET /applications/<id>/`). 
+
+### GET /applications/\<id\>/
+Get application details
+
+Request
+
+`GET /applications/1/ HTTP/1.1`
+
+Response
+
+```
+{
+    "backend_port": "80",
+    "containers": [
+        {
+            // same as for GET /containers/1/
+        }
+    ],
+    "description": "This is a test application",
+    "domain_name": "api-test.example.com",
+    "host_interface": null,
+    "id": 1,
+    "name": "api-test",
+    "protocol": "http",
+    "resource_uri": "/api/v1/applications/1/",
+    "uuid": "685360f1eff94360932ab02319f068a8"
+}
 ```
 
 ### PUT /applications/\<id\>/
