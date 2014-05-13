@@ -44,6 +44,12 @@ Once you have Shipyard running, login at http://\<docker-host-ip\>:8000 using th
 ### Note
 If you have trouble connecting to the Shipyard container make sure you have update UFW (http://docs.docker.io/en/latest/installation/ubuntulinux/#docker-and-ufw).
 
+### 127.0.1.1 DNS server problem on Ubuntu
+On Ubuntu by default `NetworkManager` runs `dnsmasq` service, which sets `127.0.1.1` as your DNS server. This causes problems if you are forced to use internal DNS server. 
+This can be fixed by executing `sudo sed 's@dns=dnsmasq@#dns=dnsmasq@' -i /etc/NetworkManager/NetworkManager.conf && sudo service network-manager restart && cat /etc/resolv.conf && nm-tool` (this command turns off `dnsmasq` usage in NetworkManager configuration, restarts network manager, prints out new DNS settings and prints new connection informations for verification).
+
+!! This operation can be reversed by executing `sudo sed 's@#dns=dnsmasq@dns=dnsmasq@' -i /etc/NetworkManager/NetworkManager.conf && sudo service network-manager restart`. 
+
 ## Hosts
 To add a host, simply install the [Shipyard Agent](https://github.com/shipyard/shipyard-agent) and register/run:
 
