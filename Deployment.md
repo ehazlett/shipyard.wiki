@@ -56,7 +56,7 @@ Host: `10.0.0.5`
 ```
 docker run -i -t -d \
     -p 6379:6379 \
-    -name shipyard_redis \
+    --name shipyard_redis \
     shipyard/redis
 ```
 
@@ -77,8 +77,8 @@ Host: `10.0.0.5`
 ```
 docker run -i -t -d \
     -p 80 \
-    -link shipyard_redis:redis \
-    -name shipyard_router \
+    --link shipyard_redis:redis \
+    --name shipyard_router \
     shipyard/router
 ```
 
@@ -100,9 +100,9 @@ can omit the SSL options and run with HTTP only:
 ```
 docker run -i -t -d \
     -p 80:80 \
-    -link shipyard_redis:redis \
-    -link shipyard_router:app_router \
-    -name shipyard_lb \
+    --link shipyard_redis:redis \
+    --link shipyard_router:app_router \
+    --name shipyard_lb \
     shipyard/lb
 ```
 
@@ -117,9 +117,9 @@ container and thus making it available to Nginx.
 docker run -i -t -d \
     -p 80:80 \
     -p 443:443 \
-    -link shipyard_redis:redis
-    -link shipyard_router:app_router \
-    -name shipyard_lb \
+    --link shipyard_redis:redis \
+    --link shipyard_router:app_router \
+    --name shipyard_lb \
     -v /opt/ssl:/opt/ssl \
     -e SSL_CERT_PATH=/opt/ssl/mycert.crt \
     -e SSL_KEY_PATH=/opt/ssl/mycert.key \
@@ -148,7 +148,7 @@ Host: `10.0.0.10`
 docker run -i -t -d \
     -p 5432 \
     -e DB_PASS=mypass \
-    -name shipyard_db \
+    --name shipyard_db \
     shipyard/db
 ```
 
@@ -189,7 +189,7 @@ Host: `10.0.0.10`
 docker run -i -t -d -p 8000:8000 \
     -e REDIS_HOST=10.0.0.5 \
     -e REDIS_PORT=6379 \
-    -link shipyard_db:db \
+    --link shipyard_db:db \
     -e ADMIN_PASS=<YOUR_OWN_SHIPYARD_ADMIN_PASSWORD> \
     shipyard/shipyard app master-worker
 ```
