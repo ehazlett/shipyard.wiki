@@ -191,6 +191,7 @@ docker run -i -t -d -p 8000:8000 \
     -e REDIS_PORT=6379 \
     --link shipyard_db:db \
     -e ADMIN_PASS=<YOUR_OWN_SHIPYARD_ADMIN_PASSWORD> \
+    --entrypoint /app/.docker/run.sh \
     shipyard/shipyard app master-worker
 ```
 
