@@ -1,4 +1,4 @@
-Use this to test the new v2 environment.
+Use this to test the new v2 environment.  Please join the Shipyard IRC channel when testing (#shipyard on freenode)
 
 Note: v2 is still in heavy active development.  There will be bugs.  This is testing :)
 
