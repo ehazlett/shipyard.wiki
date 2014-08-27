@@ -64,3 +64,5 @@ Inspect Container
 
 # Known Issues
 Currently you can only be logged in to either the CLI or Web UI.  This is being fixed.  The easiest workaround is to create two accounts for testing.  Use `add-account` to create new accounts.
+
+The web UI is "view only" at the moment.  You cannot add anything or launch containers.  This is the focus of the current development.  Use the CLI for those operations.
