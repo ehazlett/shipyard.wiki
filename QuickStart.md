@@ -13,13 +13,13 @@ to listen on TCP so Shipyard can manage them remotely.
 To setup the Docker host for the shipyard agent, start Docker with the following
 options if you are using Debian or Ubuntu < 14.04 (you can also edit `/etc/default/docker` and add these to `DOCKER_OPTS`) or `/etc/default/docker.io` if using Ubuntu 14.04:
 
-`-H tcp://127.0.0.1:4243 -H unix:///var/run/docker.sock` - Note, this will only bind to the localhost address. If you would like to access the API tcp port externally replace 127.0.0.1 with 0.0.0.0.
+`-H tcp://127.0.0.1:4500 -H unix:///var/run/docker.sock` - Note, this will only bind to the localhost address. If you would like to access the API tcp port externally replace 127.0.0.1 with 0.0.0.0.
 
 For Redhat or CentOS edit `/etc/sysconfig/docker`
 
 change: `other_args=""`
 
-to: `other_args="-H tcp://127.0.0.1:4243 -H unix:///var/run/docker.sock"` - Note, this will only bind to the localhost address. If you would like to access the API tcp port externally replace 127.0.0.1 with 0.0.0.0.
+to: `other_args="-H tcp://127.0.0.1:4500 -H unix:///var/run/docker.sock"` - Note, this will only bind to the localhost address. If you would like to access the API tcp port externally replace 127.0.0.1 with 0.0.0.0.
 
 Once this is changed, restart the Docker daemon.  This will enable both the socket support and TCP on localhost.
 
