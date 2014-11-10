@@ -1,13 +1,4 @@
-+++
-Categories = []
-Description = ""
-Tags = [tips]
-menu = "main"
-title = "FAQ"
-date = 2014-08-06T04:37:14Z
-+++
-
-# Port Forwarding for Shipyard running in a VM
+### Port Forwarding for Shipyard running in a VM
 
 The docker commands given in the [Shipyard Quickstart](http://shipyard-project.com/docs/quickstart/)
 associate the port 8080 on the docker UI container with port 8080 on the docker machine. However, if that docker machine is running as a VM, as any Mac OSX or windows installation will be, you may want to forward that port to its host OS. 
