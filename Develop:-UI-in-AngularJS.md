@@ -1,12 +1,18 @@
 # Setup your development environment
 
-## Package Angular
+To develop within a view, you need to perform the following steps.
+This is in addition and/or replacing the step `make media`.
+
+## Package Angular WEbapp
 - cd into `controller/static`
 - `npm install`
-- `gulp`
+- `gulp bower`
 
-## Start the environment
+## Start Shipyard
+Using docker for required rethinkdb:
+```bash
+docker run -d -p 28015:28015 rethinkdb
+cd controller #this is important
+./controller server --rethinkdb-addr localhost:28015
+```
 
-There is a `docker-compose.yml` in the root dir of the project, which comes handy.
-
-`docker-compose up`
